@@ -1,0 +1,19 @@
+{
+  "nombre": "Seny Art",
+  "tagline": "PIXEL ART CON ALMA",
+  "bio": [
+    "Llevo años creando pequeñas obras de arte con hamabeads, esas cuentas de colores que se fusionan con el calor para formar imágenes llenas de vida. Lo que empezó como un hobby se convirtió en mi forma de conectar con el mundo del pixel art físico.",
+    "Cada pieza que creo es única — desde personajes de videojuegos hasta diseños originales. También comparto mis patrones para que tú puedas crear las tuyas en casa. 🎮"
+  ],
+  "stats": [
+    { "valor": "47", "label": "⚔️ OBRAS" },
+    { "valor": "5+", "label": "⭐ AÑOS" },
+    { "valor": "12", "label": "📄 PATRONES" },
+    { "valor": "∞", "label": "💖 PASIÓN" }
+  ],
+  "redes": {
+    "instagram": "https://instagram.com/seny_art_",
+    "tiktok": "https://www.tiktok.com/@seny_art_?_r=1&_t=ZN-96USEmKga0M",
+    "email": "hola@senyart.com"
+  }
+}

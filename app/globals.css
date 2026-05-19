@@ -1,0 +1,296 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0a0f;
+  --bg2: #0f0f1a;
+  --magenta: #ff2d78;
+  --cyan: #00f5ff;
+  --yellow: #ffd700;
+  --white: #f0f0f0;
+  --grey: #6b7280;
+  --card-bg: #12121e;
+  --border: #1e1e2e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-dm-sans), sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  width: 12px;
+  height: 12px;
+  background: var(--cyan);
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  image-rendering: pixelated;
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 60% 60%, 60% 100%, 0 100%);
+  transition: transform 0.1s, background 0.2s;
+  mix-blend-mode: difference;
+}
+
+/* PIXEL GRID BACKGROUND */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    rgba(0, 245, 255, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* SCANLINE OVERLAY */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ANIMATIONS */
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes blink-cta {
+  0%,
+  90%,
+  100% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    text-shadow: 0 0 10px rgba(0, 245, 255, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 25px rgba(0, 245, 255, 0.8),
+      0 0 50px rgba(0, 245, 255, 0.3);
+  }
+}
+
+@keyframes walk {
+  0% {
+    left: -40px;
+  }
+  49% {
+    left: calc(100% + 40px);
+    transform: scaleX(1);
+  }
+  50% {
+    left: calc(100% + 40px);
+    transform: scaleX(-1);
+  }
+  99% {
+    left: -40px;
+    transform: scaleX(-1);
+  }
+  100% {
+    left: -40px;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cellFill {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* SPRITE WALKER */
+.sprite-wrap {
+  height: 40px;
+  overflow: hidden;
+  position: relative;
+  margin: 1.5rem 0;
+}
+
+.sprite {
+  position: absolute;
+  bottom: 0;
+  animation: walk 8s linear infinite;
+  font-size: 20px;
+}
+
+/* BLINK HELPERS */
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+.blink-cta {
+  animation: fadeSlideUp 0.8s ease 0.6s both,
+    blink-cta 3s ease 2s infinite;
+}
+
+/* NAV GLOW */
+.nav-logo {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* HAMA CELLS */
+.hama-cell {
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  animation: cellFill 0.05s ease both;
+}
+
+.hama-cell.active-m {
+  background: var(--magenta);
+  box-shadow: 0 0 6px var(--magenta);
+  border-color: #ff80a8;
+}
+
+.hama-cell.active-c {
+  background: var(--cyan);
+  box-shadow: 0 0 6px var(--cyan);
+  border-color: #80faff;
+}
+
+/* PIXEL DIVIDER */
+.pixel-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 200px;
+  margin: 0 auto 1.5rem;
+}
+
+.pixel-divider span {
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+}
+
+.diamond {
+  width: 8px;
+  height: 8px;
+  background: var(--magenta);
+  transform: rotate(45deg);
+  flex: 0;
+}
+
+/* FOTO CORNER BRACKETS */
+.foto-wrap {
+  position: relative;
+}
+
+.foto-wrap::before,
+.foto-wrap::after {
+  content: "";
+  position: absolute;
+  border-color: var(--cyan);
+  border-style: solid;
+  width: 0;
+  height: 0;
+  transition: width 0.5s ease, height 0.5s ease;
+}
+
+.foto-wrap::before {
+  top: -6px;
+  left: -6px;
+  border-width: 3px 0 0 3px;
+}
+
+.foto-wrap::after {
+  bottom: -6px;
+  right: -6px;
+  border-width: 0 3px 3px 0;
+}
+
+.foto-wrap.animated::before,
+.foto-wrap.animated::after {
+  width: 30px;
+  height: 30px;
+}
+
+/* SCORE BADGE */
+.score-badge {
+  animation: fadeSlideDown 0.6s ease both;
+}
+
+/* RESPONSIVE NAV — oculta items del medio en móvil */
+@media (max-width: 480px) {
+  .nav-hide-mobile {
+    display: none;
+  }
+}
+
+/* RESPONSIVE SECTION PADDING */
+@media (max-width: 768px) {
+  .hama-grid {
+    gap: 1px !important;
+  }
+}

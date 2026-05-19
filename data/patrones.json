@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "titulo": "PACK POKÉMON STARTER",
+    "descripcion": "3 patrones incluidos · PDF imprimible · 29×31 clavijas · Lista de materiales",
+    "precio": 8,
+    "nuevo": true,
+    "emoji": "🌟"
+  },
+  {
+    "id": 2,
+    "titulo": "MUNDO MARIO COMPLETO",
+    "descripcion": "5 patrones incluidos · PDF imprimible · Varios tamaños · Guía de colores",
+    "precio": 12,
+    "nuevo": false,
+    "emoji": "🍄"
+  },
+  {
+    "id": 3,
+    "titulo": "ESPECIAL SAN VALENTÍN",
+    "descripcion": "4 patrones temáticos · PDF + video tutorial · Ideal para regalar",
+    "precio": 6,
+    "nuevo": true,
+    "emoji": "💖"
+  }
+]

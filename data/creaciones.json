@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "titulo": "GIZMO",
+    "imagen": "/creaciones/gizmo.png",
+    "categoria": "CINE",
+    "descripcion": "El adorable mogwai de Gremlins en hamabeads",
+    "disponible": true,
+    "precio": 22
+  },
+  {
+    "id": 2,
+    "titulo": "GOKU",
+    "imagen": "/creaciones/goku.png",
+    "categoria": "ANIME",
+    "descripcion": "El guerrero Saiyan de Dragon Ball en hamabeads",
+    "disponible": true,
+    "precio": 25
+  },
+  {
+    "id": 3,
+    "titulo": "MARIO",
+    "imagen": "/creaciones/mario.png",
+    "categoria": "NINTENDO",
+    "descripcion": "El icónico fontanero de Nintendo en hamabeads",
+    "disponible": true,
+    "precio": 20
+  },
+  {
+    "id": 4,
+    "titulo": "PARCHÍS",
+    "imagen": "/creaciones/parchis.png",
+    "categoria": "RETRO",
+    "descripcion": "El clásico juego de mesa en pixel art de hamabeads",
+    "disponible": true,
+    "precio": 18
+  },
+  {
+    "id": 5,
+    "titulo": "SAW",
+    "imagen": "/creaciones/saw.png",
+    "categoria": "TERROR",
+    "descripcion": "El inquietante muñeco de la saga Saw en hamabeads",
+    "disponible": true,
+    "precio": 22
+  },
+  {
+    "id": 6,
+    "titulo": "SIMBA",
+    "imagen": "/creaciones/simba.png",
+    "categoria": "DISNEY",
+    "descripcion": "El rey león de Disney en pixel art de hamabeads",
+    "disponible": true,
+    "precio": 20
+  }
+]
